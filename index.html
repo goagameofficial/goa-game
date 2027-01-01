@@ -1,1 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GOA GAME</title><link rel="stylesheet" href="style.css"></head><body><header><b>GOA <span>GAME</span></b><a href="admin.html">Admin preview</a></header><main><h1>Welcome to GOA GAME</h1><p>Free-to-play colour demo. Virtual play only — no deposits, bets, cash prizes or withdrawals.</p><section><h2>Colour demo</h2><p id="timer">Next demo in 30s</p><button data-c="Red" class="red">Red</button><button data-c="Green" class="green">Green</button><button data-c="Violet" class="violet">Violet</button><p id="msg">Choose a colour to begin.</p><p>Last demo result: <strong id="result">—</strong></p></section></main><footer>GOA GAME · Independent virtual-play demo</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOA GAME</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html"><img src="logo.png" alt="GOA GAME logo"></a><a href="admin.html">Admin preview</a></header>
+<main><section class="hero"><h1>Welcome to GOA GAME</h1><p>Free-to-play colour demo. Virtual play only — no deposits, bets, cash prizes or withdrawals.</p></section>
+<section class="panel"><div class="row"><h2>Colour demo</h2><span id="timer" class="pill">Next demo in 30s</span></div>
+<p class="muted">Choose a colour for fun. This demo does not involve money.</p>
+<div class="choices"><button class="red" data-choice="Red">Red</button><button class="green" data-choice="Green">Green</button><button class="violet" data-choice="Violet">Violet</button></div>
+<p id="message" class="message">Choose a colour to begin.</p><div class="result"><span>Last demo result</span><strong id="result">—</strong></div></section>
+</main><footer>GOA GAME · Independent demo project · Virtual play only</footer><script src="app.js"></script></body></html>
