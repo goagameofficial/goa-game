@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOA GAME — Login / Register</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--line:#26334d;--gold:#f6c453;--muted:#9aa8bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top,#1b2c4b 0,#090d18 55%);font-family:Arial,sans-serif;color:#fff}
+.card{width:min(100%,410px);background:rgba(18,26,43,.97);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 18px 55px #0008}
+.brand{text-align:center;color:var(--gold);font-size:28px;font-weight:900;letter-spacing:2px;margin-bottom:7px}.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:25px}
+.tabs{display:flex;background:#0b1220;border-radius:12px;padding:4px;margin-bottom:22px}.tabs button{flex:1;border:0;border-radius:9px;padding:12px;background:transparent;color:var(--muted);font-weight:700;font-size:15px;cursor:pointer}.tabs button.active{background:var(--gold);color:#17120a}
+label{display:block;font-size:13px;color:#c8d2e3;margin:15px 0 7px}.field{display:flex;align-items:center;background:#0b1220;border:1px solid var(--line);border-radius:11px;overflow:hidden}.field:focus-within{border-color:var(--gold)}input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:white;padding:14px;font-size:15px}input::placeholder{color:#66758f}.eye{border:0;background:transparent;color:var(--gold);padding:0 14px;cursor:pointer;font-size:18px}
+.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(135deg,#ffd66d,#e7a927);color:#1b1608;font-weight:900;font-size:16px;padding:14px;margin-top:22px;cursor:pointer}.hint{font-size:12px;line-height:1.5;color:var(--muted);margin-top:17px;text-align:center}.notice{display:none;margin-top:14px;padding:11px;border-radius:9px;background:#182a25;color:#a8f0c7;font-size:13px;line-height:1.45}.notice.show{display:block}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">GOA GAME</div>
+  <div class="sub">Welcome — play the free demo</div>
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="registerTab" type="button">Register</button>
+  </div>
+  <form id="accountForm">
+    <label for="identity">Mobile Number / Email Address</label>
+    <div class="field"><input id="identity" autocomplete="username" placeholder="Enter mobile number or email" required></div>
+    <label for="password">Password</label>
+    <div class="field"><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required minlength="6"><button class="eye" type="button" data-eye="password" aria-label="Show password">👁</button></div>
+    <div id="confirmWrap" class="hidden">
+      <label for="confirm">Confirm Password</label>
+      <div class="field"><input id="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" minlength="6"><button class="eye" type="button" data-eye="confirm" aria-label="Show confirm password">👁</button></div>
+    </div>
+    <button class="primary" id="submitBtn" type="submit">Login</button>
+  </form>
+  <div id="notice" class="notice" role="status"></div>
+  <p class="hint">Demo interface only. This page does not create or verify real accounts. Connect a secure authentication service before using real user credentials.</p>
+</main>
+<script>
+const loginTab=document.getElementById('loginTab'), registerTab=document.getElementById('registerTab');
+const confirmWrap=document.getElementById('confirmWrap'), submitBtn=document.getElementById('submitBtn');
+const password=document.getElementById('password'), confirm=document.getElementById('confirm');
+const form=document.getElementById('accountForm'), notice=document.getElementById('notice');
+let mode='login';
+function setMode(next){
+  mode=next; const registering=mode==='register';
+  loginTab.classList.toggle('active',!registering); registerTab.classList.toggle('active',registering);
+  confirmWrap.classList.toggle('hidden',!registering); confirm.required=registering;
+  submitBtn.textContent=registering?'Create Demo Account':'Login';
+  password.autocomplete=registering?'new-password':'current-password';
+  notice.classList.remove('show'); notice.textContent='';
+}
+loginTab.addEventListener('click',()=>setMode('login'));
+registerTab.addEventListener('click',()=>setMode('register'));
+document.querySelectorAll('[data-eye]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const field=document.getElementById(button.dataset.eye);
+    field.type=field.type==='password'?'text':'password';
+    button.setAttribute('aria-label',field.type==='text'?'Hide password':'Show password');
+  });
+});
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const id=document.getElementById('identity').value.trim();
+  if(mode==='register' && password.value!==confirm.value){
+    notice.textContent='Dono passwords match nahi kar rahe. Dobara check karo.';
+  } else {
+    notice.textContent='UI demo ready hai. Real login/registration ke liye secure authentication backend connect karna hoga.';
+  }
+  notice.classList.add('show');
+});
+</script>
+</body>
+</html>
