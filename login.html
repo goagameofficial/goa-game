@@ -13,7 +13,8 @@ main{max-width:480px;margin:0 auto;background:rgba(18,26,43,.97);border:1px soli
 label{display:block;color:#d4dbea;font-size:14px;font-weight:600;margin:16px 0 8px}
 .field{display:flex;align-items:center;min-height:55px;background:var(--field);border:1px solid var(--line);border-radius:11px;overflow:hidden}.field:focus-within{border-color:var(--gold)}
 input[type=text],input[type=password]{width:100%;min-width:0;padding:15px 14px;background:transparent;border:0;outline:0;color:white;font-size:15px}input::placeholder{color:#71809a}
-.eye{border:0;background:transparent;color:var(--gold);font-size:18px;padding:0 15px;cursor:pointer}
+.eye{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:0;background:transparent;color:#aab4c5;padding:0;cursor:pointer}
+.eye svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .agree{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:13px;line-height:1.5;margin:22px 0}.agree input{margin-top:2px;accent-color:var(--gold);width:17px;height:17px}.agree a{color:var(--gold);text-decoration:underline}
 .primary{width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd66d,#e7a927);color:#17120a;font-weight:900;font-size:16px;padding:15px;cursor:pointer;margin-top:3px}
 .switch{width:100%;border:1px solid #52617b;border-radius:12px;background:transparent;color:var(--muted);padding:13px;margin-top:14px;font-size:14px;cursor:pointer}.switch strong{color:var(--gold)}
@@ -25,8 +26,8 @@ input[type=text],input[type=password]{width:100%;min-width:0;padding:15px 14px;b
 <main><div class="heading" id="formHeading">Create your account</div><div class="rule"></div>
 <form id="form">
 <label for="identity">Mobile Number / Email Address</label><div class="field"><input id="identity" type="text" autocomplete="username" placeholder="Enter mobile number or email" required></div>
-<label for="password" id="passwordLabel">Set Password</label><div class="field"><input id="password" type="password" minlength="6" autocomplete="new-password" placeholder="Set password" required><button class="eye" type="button" data-eye="password" aria-label="Show password">👁</button></div>
-<div id="confirmWrap"><label for="confirm">Confirm Password</label><div class="field"><input id="confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Confirm password" required><button class="eye" type="button" data-eye="confirm" aria-label="Show confirm password">👁</button></div></div>
+<label for="password" id="passwordLabel">Set Password</label><div class="field"><input id="password" type="password" minlength="6" autocomplete="new-password" placeholder="Set password" required><button class="eye" type="button" data-eye="password" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3 21 21"/></svg></button></div>
+<div id="confirmWrap"><label for="confirm">Confirm Password</label><div class="field"><input id="confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Confirm password" required><button class="eye" type="button" data-eye="confirm" aria-label="Show confirm password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3 21 21"/></svg></button></div></div>
 <div id="inviteWrap"><label for="invite">Invite Code</label><div class="field"><input id="invite" type="text" placeholder="Enter invite code (optional)"></div></div>
 <label class="agree" id="agreeWrap"><input id="agree" type="checkbox" required><span>I have read and agree to the <a href="#" onclick="return false">Privacy Agreement</a></span></label>
 <button class="primary" id="submit" type="submit">Register</button></form>
@@ -35,8 +36,10 @@ input[type=text],input[type=password]{width:100%;min-width:0;padding:15px 14px;b
 </main>
 <script>
 const $=id=>document.getElementById(id);let mode='register';
+const eyeOpen='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3 21 21"/></svg>';
 function setMode(next){mode=next;const reg=mode==='register';$('pageTitle').textContent=reg?'Register':'Login';$('pageSub').textContent=reg?'Please register by mobile number or email':'Login with mobile number or email';$('formHeading').textContent=reg?'Create your account':'Welcome back';$('passwordLabel').textContent=reg?'Set Password':'Password';$('password').placeholder=reg?'Set password':'Enter password';$('password').autocomplete=reg?'new-password':'current-password';$('confirmWrap').style.display=reg?'block':'none';$('confirm').required=reg;$('inviteWrap').style.display=reg?'block':'none';$('agreeWrap').style.display=reg?'flex':'none';$('agree').required=reg;$('submit').textContent=reg?'Register':'Login';$('switch').innerHTML=reg?'I have an account&nbsp; <strong>Login</strong>':'New here?&nbsp; <strong>Register</strong>';$('msg').classList.remove('show');}
 $('switch').addEventListener('click',()=>setMode(mode==='register'?'login':'register'));
-document.querySelectorAll('[data-eye]').forEach(btn=>btn.addEventListener('click',()=>{const f=$(btn.dataset.eye);f.type=f.type==='password'?'text':'password';}));
+document.querySelectorAll('[data-eye]').forEach(btn=>btn.addEventListener('click',()=>{const f=$(btn.dataset.eye);const show=f.type==='password';f.type=show?'text':'password';btn.innerHTML=show?eyeOpen:eyeOff;btn.setAttribute('aria-label',show?'Hide password':'Show password');}));
 $('form').addEventListener('submit',e=>{e.preventDefault();if(mode==='register'&&$('password').value!==$('confirm').value){$('msg').textContent='Passwords do not match. Please check again.';}else{$('msg').textContent='Demo screen only: secure login and registration are not connected yet.';}$('msg').classList.add('show');});
 </script></body></html>
